@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learning the Fundamentals</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f4ef;--sf:#fff;--tx:#14213d;--mu:#5b6578;--ac:#14213d;--gd:#b8860b;--ok:#1b7a4b;--no:#b3261e;--bd:#d9d5c8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151f;--sf:#192131;--tx:#eceff5;--mu:#9aa5ba;--ac:#e8c468;--gd:#e8c468;--ok:#5fd09a;--no:#ff8a80;--bd:#2b364a}}
+:root[data-theme="dark"]{--bg:#10151f;--sf:#192131;--tx:#eceff5;--mu:#9aa5ba;--ac:#e8c468;--gd:#e8c468;--ok:#5fd09a;--no:#ff8a80;--bd:#2b364a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Georgia,"Times New Roman",serif}
+header{padding:18px 16px 8px;max-width:760px;margin:auto}
+h1{font-size:1.45rem;margin:0;line-height:1.2}
+.sub{color:var(--mu);font:.9rem system-ui,sans-serif;margin-top:4px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;max-width:760px;margin:auto;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+nav button{font:600 .9rem system-ui,sans-serif;border:1px solid var(--bd);background:var(--sf);color:var(--tx);padding:8px 14px;border-radius:20px;white-space:nowrap;cursor:pointer}
+nav button.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+main{max-width:760px;margin:auto;padding:6px 16px 40px;font-family:system-ui,sans-serif}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:14px 16px;margin:10px 0}
+.card h3{margin:0 0 6px;font:700 1.05rem Georgia,serif}
+.tag{color:var(--gd);font-weight:600;font-size:.85rem}
+ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
+.art{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.art button,.btn{font:600 .9rem system-ui,sans-serif;border:1px solid var(--ac);background:transparent;color:var(--ac);padding:8px 14px;border-radius:8px;cursor:pointer}
+.btn.fill{background:var(--ac);color:var(--bg)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+.fc{min-height:170px;display:flex;align-items:center;justify-content:center;text-align:center;font:1.15rem/1.45 Georgia,serif;cursor:pointer;padding:22px}
+.fc.back{border-color:var(--gd)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 12px;border:1px solid var(--bd);background:var(--sf);color:var(--tx);border-radius:8px;font:1rem system-ui,sans-serif;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--sf))}
+.opt.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 15%,var(--sf))}
+.expl{color:var(--mu);font-size:.92rem;margin-top:8px}
+label{display:block;font-weight:600;margin-top:10px;font-size:.92rem}
+input,textarea,select{width:100%;font:1rem system-ui,sans-serif;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx)}
+textarea{min-height:64px}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gd)}
+.note{font-size:.85rem;color:var(--mu);border-left:3px solid var(--gd);padding-left:10px;margin:14px 0}
+a{color:var(--ac)}
+</style></head><body>
+<header><h1>Learning the Fundamentals</h1>
+<div class="sub">Articles 3, 5, 7, 8, 15, 16, 17, 19, 30, 31, 34 and 41 · Learn, drill, quiz, build your case</div></header>
+<nav id="nav"></nav><main id="app"></main>
+<script>
+const ARTS={
+"3":{t:"Management Rights",pts:[
+["Big idea","Management has the right to manage. It does not have the right to ignore the contract while managing. Article 3 gives management the steering wheel; the National Agreement sets the road rules."],
+["The language","The Employer has the exclusive right, subject to the provisions of this Agreement and consistent with applicable laws and regulations. The key phrase is “subject to the provisions of this Agreement,” not “exclusive right.” Article 3 applies to CCAs."],
+["3.A–3.B","A: direct employees in official duties. B: hire, promote, transfer, assign, retain, and discipline. Limits: Articles 12 and 41 restrict assignments, and discipline is subject to Articles 15 and 16."],
+["3.C–3.E","C: maintain efficiency (efficiency doesn’t cancel contractual duties). D: methods, means, and personnel (other Articles may restrict staffing, safety, and standards). E: uniform dress (read with Article 26)."],
+["3.F Emergencies","Needs all three: an unforeseen circumstance, immediate action required, and a situation not expected to recur. Storm damage or an evacuation order might qualify. Regular understaffing or a sick call usually doesn’t. Don’t accept the label “emergency”; ask what happened, why it was unforeseen, why action was immediate, and why it won’t recur. Also check Article 30.B.3 and the LMOU."],
+["Articles 3 and 5","Article 3 grants authority. Article 5 bars certain unilateral actions that conflict with the Agreement. Article 5 may be the stronger charge, with Article 3 as context."],
+["Articles 3 and 16","Management’s right to discipline is not proof it was exercised properly. Test just cause under Article 16."],
+["Five-question test","What management right was exercised? What contractual restriction applied? What exactly did management do? What evidence proves it? What remedy fixes it? If you can’t find a violated restriction, don’t manufacture one."],
+["Remedies","Cease-and-desist, make-whole for provable loss, restoration of rights, correction of discipline or records, prospective compliance. Escalating monetary remedies are not automatic."],
+["Research","Search the MRS for Article 3, emergency situations, unilateral action, and Article 30 curtailment. Don’t cite an award number you haven’t verified."]]},
+"5":{t:"Prohibition of Unilateral Action",pts:[
+["The language","The Employer will not take any actions affecting wages, hours and other terms and conditions of employment as defined in Section 8(d) of the NLRA which violate the terms of this Agreement or are otherwise inconsistent with its obligations under law. It applies to CCAs. “Will not” is mandatory."],
+["Not every change violates it","Article 3 reserves management rights. Identify the contractual or legal restriction rather than arguing management needed the Union’s permission for every decision."],
+["Three case types","A: a direct contract violation. B: an action inconsistent with a specific legal obligation. C: violation of a binding past practice."],
+["Seven past-practice factors","Clarity, consistency, longevity, repetition, acceptability, circumstances, and mutuality (Mittenthal factors in the JCAM). They are considerations, not a checklist that automatically wins. Management may argue it was only exercising discretion."],
+["Three functions of practice","Implement contract language, clarify ambiguous language, or establish a separate condition where the contract is silent."],
+["Changing a practice","A practice implementing or clarifying contract language generally changes only by changing the language or bargaining. A silent-contract practice needs appropriate notice and good-faith impact bargaining first. A new supervisor or postmaster alone is not enough justification."],
+["Authorities","C-06858 (Bernstein, Mar. 11, 1987): Article 5 brings legal obligations into the grievance-arbitration system. M-01316 (May 21, 1998): grievances are proper when actions are inconsistent with applicable laws and regulations. Name the specific legal obligation."],
+["Proving it","Establish the old condition, who knew it, the date and manner of change, who authorized it, whether notice and bargaining occurred, and the harm. Ask management to identify its authority."],
+["Deadlines and remedy","Article 15’s 14-day clock applies. Continuing effects of an old decision don’t automatically restart it. Seek restoration, cease-and-desist, make-whole, record correction, and notice and bargaining as supported."]]},
+"7":{t:"Employee Classifications",pts:[
+["Classification first","Classification, then contract provision, then evidence, then remedy. FTR works five eight-hour days. PTR has a regular schedule under 40 hours. PTF is a career employee with flexible hours. CCA is non-career."],
+["Part-time regular schedules","M-01337: regular schedules shouldn’t change day to day or week to week. Occasional added hours are fine; regular or frequent extensions are not. Prove the violation before demanding conversion."],
+["CCA staffing limits","7.1.C: basic limit is 15% of career city carriers in the district. A separate authorization of up to 8,000 additional CCAs carries its own 8% district limit. Don’t add them into 23%. Calculations are district-wide, so a building headcount isn’t proof."],
+["CCA terms and PTF use","7.1.C.3: 360-day appointment with a five-day break. 7.1.C.4: available qualified PTFs are used at straight time before qualifying CCA work."],
+["7.2 Cross-craft","7.2.A: combining work to create full-time assignments, in sequence and with notice to affected unions. 7.2.B: insufficient work in your own assignment; same wage level, qualified. 7.2.C: exceptionally heavy workload in one group and light in another. Management can’t manufacture insufficiency (C-04560, Bloch, 1982); make-whole may fit."],
+["7.3.A Full-time workforce","Full-time regulars per full-time route plus Carrier Technician positions, up to a 1.18 maximum ratio. Separately, 200-plus workyear installations must keep an 88% full-time workforce while PTFs remain. These are different tests."],
+["7.3.B and 7.3.C","7.3.B: maximize full-time employment, but 7.3.B doesn’t force more conversions once 88% is met. 7.3.C: a PTF working eight within ten hours, the same five days, the same assignment, six continuous months shows a need to convert. Forty hours alone isn’t enough. Paid leave and some holiday absences don’t break continuity; eligible 41.2.B opts count; it applies regardless of office size."],
+["7.3.D Auxiliary routes","When a count and inspection shows an auxiliary assignment warrants full-time, conversion will be made (M-39, 242.122)."],
+["References","M-01069 continuity, M-00913 paid leave, M-01398 rotating schedules, C-05070 opt time, M-01032 office size, M-01837 withholding and conversion, M-01337 part-time regulars, C-04560 cross-craft."],
+["2026 staffing MOUs","M-01986 (PTF hiring), M-01988 (additional installations, updated Nov. 3, 2026), M-02021 (bidding procedures renewed May 23, 2026). Check whether your installation is covered. CCAs have a separate 24-month conversion to PTF MOU, which is not conversion to full-time regular."]]},
+"8":{t:"Hours of Work & Overtime",pts:[
+["Core principles","Know the carrier’s status (full-time, PTF, CCA), the list (RSD ODL, NSD ODL, Work Assignment, or neither), the limits, the distribution rule, and the evidence."],
+["8.1–8.3 Weeks and schedules","Analyze each service week separately. Verify the actual schedule and NSDs. A schedule change needs a specific contractual basis; keep both the original and revised schedules."],
+["8.4 Pay","Straight time, 1½× overtime, 2× penalty overtime, and 2½× base rate for hours beyond 12/day or 60/week (8.4.G). No pyramiding. Check what was already paid. Example at $30/hr: 1.5× = $45, 2× = $60, 2.5× = $75."],
+["8.5.C Equitable distribution","Compare carriers on the same list using hours, opportunities, availability, own-route overtime, and exceptions. Equitable does not mean equal, strict seniority, or strict rotation. A bypass does not automatically mean money."],
+["8.5.F Non-ODL limits","Covered full-time carriers not on the ODL or Work Assignment List: generally 10 hours on an RSD, 8 on an NSD, 6 days a week, overtime on no more than 4 of 5 RSDs, subject to December and other exceptions."],
+["8.5.G ODL / Work Assignment","Up to 12 hours a day and 60 a week. Work beyond is voluntary. Hours beyond are paid at 2½× under 8.4.G, including in December."],
+["8.6–8.7 Premiums","Check eligibility, qualifying hours, coding, and whether payroll paid Sunday premium or night differential without improper pyramiding."]]},
+"30":{t:"Local Implementation",pts:[
+["Big idea","An LMOU is an enforceable local agreement. National rules come first, Article 30 identifies what can be negotiated locally, and 30(D) lets the Union grieve violations."],
+["Six sections","30(A) existing LMOUs continue. 30(B) the 30-day process and 22 subjects. 30(C) disputed proposals and impasse. 30(D) LMOU violations are grievable. 30(E) new or consolidated installations. 30(F) USPS’s unreasonable-burden standard."],
+["30(A) Continuation","An existing LMOU that doesn’t conflict with the National Agreement stays effective unless changed by agreement, the implementation procedure, or an award or settlement. A new National Agreement doesn’t automatically erase it, and management needs a real contractual basis to change it."],
+["30(B) The 22 subjects","Per the JCAM: 1 wash-up periods; 2 five-day workweek and days off; 3 emergency curtailment; 4 local leave program; 5 choice vacation period length; 6 vacation start day; 7 two vacation selections; 8 jury duty and conventions; 9 maximum weekly leave; 10 vacation schedule notices; 11 new leave year notice; 12 annual leave outside choice vacation; 13 holiday work selection; 14 ODLs by section or tour; 15–17 light-duty (number, reserving, identifying); 18 sections for excessing; 19 parking; 20 Union-activity leave and choice vacation; 21 other craft-provision subjects; 22 seniority, reassignments, and posting. Verify against the JCAM, pp. 30-2 to 30-4."],
+["Duty to discuss","Listed subjects must be discussed in good faith, but a duty to discuss isn’t a duty to agree. Neither side must discuss subjects outside the 22 (management can’t impasse them, C-13080)."],
+["30(C) Impasse","Disputes can go to final and binding arbitration with required authorization, following the national implementation MOU. If unresolved and not referred, the former LMOU provision applies. Challenges that an LMOU conflicts with the Agreement are restricted and deadline-bound."],
+["30(D) Enforcement","All signed LMOU provisions, including those outside the 22, can be grieved. Prove: a valid provision, coverage of the grievant, management’s inconsistent action, a timely grievance, and a remedy for the harm."],
+["30(E) and 30(F)","30(E): consolidations and new installations run a 30-day process with a 10-day arbitration request deadline. 30(F): when USPS arbitrates to change a presently effective LMOU, it must prove continuing it would be an unreasonable burden. Ordinary inconvenience isn’t enough."],
+["Authorities","C-14489 (Mittenthal, 1995): wholesale LMOU changes belong in the implementation period. C-13080 (Mittenthal, 1993): no impasse outside the 22. C-25374 (Nolan, 2004): wash-up provisions and Articles 8.9 and 30.B.1."],
+["CCAs","Article 30 and LMOUs generally don’t apply to CCAs, except specified CCA annual leave provisions."],
+["Current status","The 2025 local implementation MOU expired May 22, 2026, which doesn’t cancel existing LMOUs. No new 30-day period is open now."],
+["Evidence","Current signed LMOU, exact paragraph, coverage, management’s explanation, records via Article 31.3 (vacation calendars, seniority, schedules), dates, and harm. Study your own LMOU, not just Article 30."]]},
+"34":{t:"Work and/or Time Standards",pts:[
+["What it covers","Article 34 is about work measurement systems and work or time standards, not general work rules. Standards must be fair, reasonable, and equitable. It applies to CCAs."],
+["34.A and 34.B","A: a fair day’s work for a fair day’s pay (not a guarantee that every route takes exactly eight hours). B: the Union is kept informed during qualifying studies through qualified representatives, whom the National President may designate. It is not a right for any steward to enter a study."],
+["34.C Notice and tests","Notice of changed or new systems or standards as far in advance as practicable. For new nationally developed standards, management must first test, with at least 15 days’ notice to the Union."],
+["34.D Test to live","At least 30 days’ notice before live implementation in test cities, then a meeting within 10 days to try to resolve differences."],
+["34.E Priority arbitration","If no agreement within five days after the meetings begin, the Union may initiate a national grievance. If none is filed, management may implement. If unresolved after 10 days and the Union arbitrates, submit within five days. These are not Article 15 time limits."],
+["34.F to 34.H","The award is due within 60 days after the hearing begins. Before it, standards can’t spread beyond test cities and no new tests start, but data gathering continues. The arbitrator decides whether the national concepts are fair, reasonable, and equitable. If not, modify before implementing. If so, USPS may implement anywhere, and no further grievances on those concepts."],
+["34.I Union studies","After the D notice, qualified Union representatives may study in test cities: notify within 10 days, finish within 150 days, don’t disrupt work, with a 90-day initial postponement. Management gives reasonable help, possibly at reimbursed cost, and technical data including final data worksheets."],
+["Key settlements","M-00304 (1985): no set walking pace or street walking standard. M-01458 (2002): Managed Service Points aren’t performance standards, and MSP data can’t be the sole basis for discipline. M-01769 (2011): workload projections can’t be the sole determinant of workload or sole basis for corrective action."],
+["M-39 242.332","A carrier can’t be disciplined merely for missing standards. Unsatisfactory effort must rest on documented unacceptable conduct. A projection isn’t proof of misconduct."],
+["Three different disputes","An improperly developed national standard, an improperly implemented local practice, and misuse of a projection to discipline are different grievances. Identify the conduct and cite the right authority (Articles 16, 19, 41.3.M, M-39, M-41 also matter)."],
+["Key records","Written instructions, system specifications, study worksheets, test results, Union notices, TACS, scanner data, 3996s, discipline documents."]]},
+"15":{t:"Grievance Procedure",pts:[
+["Role","Article 15 defines what a grievance is and how it moves: Informal Step A, Formal Step A, Step B, the Interpretive Step, and arbitration."],
+["Record building","Formal Step A develops and exchanges the record. Step B issues detailed, educational decisions and may remand or request specific information when the record is inadequate."],
+["Deadlines","Protect every time limit immediately. Verify exact deadlines in the current National Agreement and JCAM before relying on memory."],
+["Waiver and delay","Study 15.3 for waiver, management delay, representative cases, and national interpretive disputes."],
+["Arbitration","Study 15.4 and 15.5 for regular, expedited, and national arbitration and the DRP framework."],
+["15.1 What is grievable","A dispute, difference, disagreement, or complaint about wages, hours, or conditions of employment, including interpreting, applying, or complying with the Agreement or a local MOU that does not conflict with it. It also reaches enforceable handbook and manual rules (Article 19). A grievance is not only about discipline: unpaid overtime is a wage grievance."],
+["Six things to know first","1) A grievance is a dispute about workplace rights. 2) The clock usually starts early, at 14 days. 3) Informal Step A is your first chance to fix it. 4) Protect every deadline. 5) Build the record before the case leaves Formal A. 6) Prove the case and ask for a meaningful remedy."],
+["Informal Step A","Discuss with the immediate supervisor within 14 calendar days of when the employee or Union first learned, or reasonably should have learned, of the cause. The period starts the day after. The date of the discussion is the Informal A filing date. Don’t wait for day 14. The supervisor and steward can resolve it, and a resolution here sets no precedent unless the parties agree otherwise."],
+["Formal Step A","If unresolved, appeal within 7 calendar days after the Informal A discussion, on PS Form 8190. The meeting is generally held within 7 days of management’s receipt of the appeal. Formal A is where the parties develop the facts, exchange relevant documents, state contentions and the remedy."],
+["Step B / DRT","Appeal within 7 calendar days of the Formal A decision. The Step B team generally decides within 14 days of receipt unless extended. Possible outcomes: resolve, impasse, remand to Formal A with specific instructions, or hold pending a representative case or national interpretive dispute. Step B is not the local parties’ file-builder."],
+["Arbitration appeal","If Step B impasses, the NALC National Business Agent or designee may appeal within 14 calendar days after receipt of the impasse. A “no” from management does not end the grievance."],
+["15.3.B Timeliness and waiver","Missing a deadline can waive the Union’s grievance. But management can waive its timeliness objection if it doesn’t raise it in writing at the proper step. Never assume a late-looking grievance is dead, and never assume management waived without checking."],
+["When does the clock start?","Not always the day of the act. It can be when the carrier or Union reasonably should have known. Record the occurrence date, each knowledge date, and the evidence of knowledge. Example: overtime denied Oct. 5, discovered Oct. 12 from records. Analyze the facts rather than picking a date."],
+["Continuing violations","Repeated separate violations (such as a recurring payroll deduction) may support a grievance for violations within the 14-day window. Don’t label every old event continuing: separate a genuinely ongoing practice from one old event with continuing effects."],
+["Timeline for your file","Record: violation date, date learned, Informal A date, Formal A appeal sent, Formal A meeting and decision, Step B appeal and receipt, Step B decision, arbitration appeal. Keep delivery confirmations and any written extensions."],
+["Building the narrative","Tell it in four parts: the rule, the facts, the violation, and the remedy. Evidence wins, not anger. Example: documented overtime not paid correctly leads to a make-whole payment, corrected records, and cease-and-desist."],
+["Investigation stages","Roots (the baseline before the incident), Struggle (exactly what happened, witnesses, documents), Turning point (when the Union stepped in and what records changed the case), Rebuilding (the remedy that repairs harm), and the Call (a workroom lesson without confidential details)."],
+["Remedy toolbox","Make-whole pay, cease-and-desist, corrected records, training or compliance, and escalating remedies where repeated violations and precedent support them. There is no universal penalty. Make the remedy specific, calculable, and verifiable, then follow up to confirm management carried it out."],
+["Three missing questions","1) What is the actual deadline and what proves it? 2) What information is management holding that we haven’t requested (see Articles 17 and 31)? 3) How will we prove the remedy was completed?"],
+["Management’s conduct","Refuses to discuss: request Informal A and document the refusal. Withholds documents: make a documented request under Articles 17 and 31. Ignores a settlement: grieve non-compliance and seek enforcement."],
+["Current developments","The 2023–2026 Agreement expired May 22, 2026 and remains in force until a new agreement takes effect. M-02016 created a 31-day grievance time-limit moratorium from July 25 to Aug. 24, 2026 (now expired), a reminder to check current M-documents. On Nov. 19, 2026 NALC announced a national interpretive dispute over USPS compliance with the DRP MOU and Step B backlogs. It is pending, not decided. If your case is delayed, keep submissions, delivery confirmations, and records of who caused the delay."],
+["Step B quality check","Timeliness (dates, extensions, management objections), contract (exact article, JCAM, MOUs, awards), facts (statement, timeline, witnesses, documents), remedy (precise, calculated, verifiable), and a presentation with a clear issue and indexed evidence."]]},
+"16":{t:"Discipline Procedure",pts:[
+["16.1 Just cause","Discipline must be for just cause and corrective, not punitive. Progressive discipline is a principle, not a mechanical ladder."],
+["Six questions","Rule, reasonableness, consistency, investigation, penalty, timing."],
+["16.2–16.3","A discussion is non-disciplinary and cannot become hidden discipline. A Letter of Warning is official discipline and can feed later discipline."],
+["16.4–16.5","Suspensions of 14 days or less are served on duty with no loss of pay. Longer suspensions and removals carry advance written notice, generally 30 days, plus status protections. Start investigating at once."],
+["16.6–16.7","16.6 covers indefinite suspension in a crime situation. 16.7 covers the emergency off-duty procedure. An accusation is not proof."],
+["16.8–16.10","Review and concurrence before suspension or discharge. Veterans’ preference may involve MSPB rights. The two-year record rule has specific conditions, so read the exact language."]]},
+"17":{t:"Representation",pts:[
+["17.1–17.2","Stewards investigate, present, and adjust grievances. The Union alone selects and certifies stewards. CCAs can serve."],
+["17.3 Rights","Request permission to leave the work area; it may not be unreasonably denied. Request access to enter another work area. Obtain necessary records. Interview grievants, supervisors, and witnesses. Steward transfer protection applies."],
+["Weingarten","The employee invokes it. It applies to investigatory interviews where the employee reasonably believes discipline could result. It generally does not apply to a meeting that only issues already-decided discipline."],
+["17.4 Pay","Payment depends on the activity and its conditions. Not all Union activity is paid."],
+["17.5–17.7","The Labor-Management Committee does not suspend Article 15 deadlines. 17.6 gives the Union ample opportunity at orientation; prove why the time given was inadequate. 17.7 covers checkoff."]]},
+"19":{t:"Handbooks & Manuals",pts:[
+["Rule","Qualifying handbook and manual provisions are enforceable if they directly relate to wages, hours, or working conditions and are consistent with the National Agreement."],
+["Not everything qualifies","Verify the current edition, revision date, and exact provision. A local manager cannot override a national rule by announcement."],
+["National changes","Proposed national changes follow a notice, meeting, and objection process with its own deadlines. Do not treat one as a local Article 15 grievance."],
+["CCAs","Read the handbook together with CCA-specific contract language."],
+["Memory formula","Rule, Applicability, Facts, Violation, Remedy."]]},
+"31":{t:"Information & Union Cooperation",pts:[
+["31.1","Membership solicitation in non-work areas, provided it does not interfere with orderly operations."],
+["31.2","Required bi-weekly electronic exchange of specified bargaining-unit information with NALC Headquarters, with an alternative if the system is down."],
+["31.3 Requests","Relevant information needed to bargain and to enforce, administer, or interpret the Agreement, including deciding whether to file or continue a grievance. State purpose, relevance, specifics, and timing."],
+["Deadline warning","An information request does not automatically stop Article 15 time limits."],
+["Violations","An information violation is separate from the underlying violation. Keep the request, proof of delivery, response, and follow-ups."]]},
+"41":{t:"Letter Carrier Craft",pts:[
+["Study method","Use the O.I.A. approach from your workbook, and read Article 41 together with Articles 12, 15, 19, and 30 and the local memorandum."],
+["Core idea","Article 41 holds the craft rules on assignments, schedules, and related craft provisions. Verify exact subsection wording, deadlines, and posting periods in the JCAM."],
+["Big idea","Article 41 protects a carrier’s rights to assignments, seniority, bidding, and fair treatment under craft-specific rules. Memory aid: POST, BID, RANK, PROTECT, PROVE."],
+["Five sections","41.1 Posting (JCAM 41-1 to 41-8), 41.2 Seniority (41-9 to 41-24), 41.3 Miscellaneous (41-25 to 41-35), 41.4 Driveout agreements, 41.5 National Joint City Delivery Committee, plus supplemental memoranda from 41-39 on."],
+["O.I.A. method","Observation: what does the contract actually say? Interpretation: what did the parties intend (JCAM, MOUs)? Evaluation and application: how do we enforce it? Look for shall, must, and will (obligation) versus may, unless, except, and provided that (discretion or conditions). Read the entire sentence."],
+["Source ladder","National Agreement, then current JCAM, then MOUs and M-documents, then M-39, M-41, ELM, and handbooks, then the LMOU and local past practice, then arbitration and national settlements. Management’s Article 3 rights are limited by specific restrictions, so ask whether it exercised a right it has in a way that breaks a specific rule."],
+["41.1 Posting","A vacant or newly established duty assignment not being considered for reversion generally must be posted within 14 calendar days, unless a longer period is negotiated locally. If management considers reversion, the JCAM has a separate process and deadline. A duty assignment includes duties, responsibilities, and a regularly scheduled workday and hours, not just a route. Track vacancy, posting, closing, and award dates."],
+["41.2 Seniority","Seniority generally accrues from appointment into the letter carrier craft, if service stays uninterrupted in the craft and the same installation, subject to exceptions. Identify the right category: career or noncareer, full-time, PTF, or CCA, permanent bid or temporary vacancy, craft seniority or relative standing. Never assume one list serves every purpose."],
+["Hold-downs and opting (41.2.B)","An opt lets eligible carriers exercise preference for a temporarily vacant full-time duty assignment. For hold-downs, eligible career employees’ seniority preference applies before eligible CCAs’ relative standing. For PTFs and CCAs, an opt gives rights to the vacant assignment’s scheduled days and hours, not automatically eight hours a day or 40 a week. Argue the specific preference rights, not that a CCA has every right of a regular."],
+["41.3 Everyday protections","A: stools for casing if efficiency isn’t affected. B: no responsibility for incorrect fees on improperly rated mail, with reasonable care. C: faulty checks protection. D: special Union appeal on M-39 route adjustment exceptions. E: Employer provides required supplies. F: reasonable time to become familiar and proficient on a new route. G: prompt disposition of a properly submitted 3996. H: reasonable telephone policy for Union reps."],
+["Route inspections (41.3.D and S)","Counts, inspections, and adjustments follow the M-39 as modified by the parties’ agreements. Adjustments generally take effect within 52 calendar days of the mail count, unless the district manager approves an exception. The Union’s 41.3.D appeal of an exception is generally within 14 days of written notice. It has special time limits, so don’t treat it like an ordinary grievance."],
+["Abolishment and reposting (41.3.O)","The branch may elect to include 41.3.O language in its LMOU. If it applies, it affects what happens when assignments are abolished and reposted. Ask: is the language in our LMOU, what actually changed (abolishment or route change), was a Carrier Technician string affected, did posting follow 41.1, and is Article 12 also involved?"],
+["Other protections","41.3.P: prompt notice to the local Union President after a vehicle accident. 41.3.R: seasonal routes, with local discussion and auxiliary assistance on request. Unfamiliar route: check training and whether performance was judged too soon. These are often overlooked."],
+["Cross-references","Article 3 management rights, 7 classifications, 8 hours and overtime, 12 seniority and excessing, 13 light duty, 15 grievance procedure, 19 handbooks, 30 local implementation (LMOU), and 41 itself."],
+["National references","M-01796 reversion of vacant assignments. M-00752 bidding rights for temporarily disabled carriers. M-00694 Carrier Technician strings and abolishment. M-00986 Carrier Technician positions in 41.3.O postings. C-24768 national arbitration on route changes and abolishment. C-15248 posting when 41.3.O reposting is required. Verify full text in the MRS before relying on them."],
+["Remedies","Improperly denied bid: correct the award and restore rights. Denied qualifying hold-down: make-whole for the difference between hours worked and hours that would have been worked, where supported. Wrong seniority ranking: correct the list and remedy lost opportunities. Missing posting: proper posting and bidding. Route adjustment violation: compliance with the M-39 and Article 41 process. Repeated violation: cease-and-desist, and more only if supported. Escalating awards are not automatic."],
+["Evidence checklist","Posting, bid submission and timestamp, award results, seniority or relative-standing list, employee status, vacancy dates, schedules and daily assignments, LMOU, local past practice, management’s written explanation, witness statements, and pay and hours records if money is claimed."],
+["Three missing questions","1) Is this really a seniority case, or a preference and eligibility case? 2) Did we protect the Article 15 time limits (14 days to Informal A, 7 to Formal A)? 3) What records can management be required to provide? A missing record doesn’t prove the underlying violation, so document the information refusal separately."],
+["Advocate’s four questions","What exact contractual right did the carrier have? What did management do that violated it? What evidence proves it? What remedy will correct it? Write the initial contention, investigate, then strengthen it with records rather than assuming the violation is proven."]]}};
+const FC=[
+["8","What does RSD stand for?","Regularly Scheduled Day"],["8","What does NSD stand for?","Non-Scheduled Day"],
+["8","General 8.5.F limit on an RSD for a non-ODL carrier?","10 hours, subject to exceptions"],["8","General 8.5.F limit on an NSD for a non-ODL carrier?","8 hours, subject to exceptions"],
+["8","What rate applies beyond 12/day or 60/week?","2½ times the base straight-time rate (8.4.G)"],["8","Hours + Offers + Availability + List + Exceptions =","Equitability analysis"],
+["8","Does equitable mean equal?","No. Identical totals are not required."],["8","Is a bypass automatically a monetary remedy?","No. Analyze violation and remedy separately."],
+["15","Who develops and exchanges the record?","Formal Step A"],["15","What can Step B do with an inadequate record?","Remand or request specific information"],
+["16","Name the six just cause questions.","Rule, reasonableness, consistency, investigation, penalty, timing"],["16","Is a discussion discipline?","No. It is non-disciplinary."],
+["16","How are suspensions of 14 days or less served?","On duty with no loss of pay"],["16","General notice period for a removal?","30 days"],
+["16","16.6 versus 16.7?","16.6 is crime-related indefinite suspension; 16.7 is the emergency off-duty procedure"],
+["17","Who selects stewards?","The Union, solely and exclusively"],["17","Who invokes Weingarten?","The employee"],
+["17","Does a Labor-Management Committee meeting suspend Article 15 deadlines?","No"],["17","Can a steward investigate before a grievance is filed?","Yes, to determine whether one exists"],
+["19","What must a handbook provision relate to?","Wages, hours, or working conditions"],["19","Can a manual contradict the National Agreement?","No"],
+["19","Notice for qualifying proposed national changes?","At least 60 days, to NALC at the national level"],
+["31","What does 31.3 cover?","Relevant information for bargaining and for enforcing, administering, or interpreting the Agreement"],
+["31","Does an information request toll the grievance deadline?","No"],["31","What does 31.2 cover?","Bi-weekly electronic exchange of specified information with NALC Headquarters"],
+["15","What is the usual Informal A window?","14 calendar days from when the carrier or Union knew, or reasonably should have known"],
+["15","What date is the Informal A filing date?","The date of the Informal A discussion"],
+["15","Deadline to appeal to Formal A?","7 calendar days after the Informal A discussion (PS Form 8190)"],
+["15","Deadline to appeal to Step B?","7 calendar days after the Formal A decision"],
+["15","How long does Step B generally have to decide?","14 days after receipt of the appeal, unless extended"],
+["15","Four Step B outcomes?","Resolve, impasse, remand, hold"],
+["15","Who appeals an impasse to arbitration, and when?","The NBA or designee, within 14 calendar days of receiving the impasse"],
+["15","Can management waive a timeliness objection?","Yes, by not raising it in writing at the proper step"],
+["15","Does Article 15 cover only discipline?","No. It covers wages, hours, working conditions, the Agreement, LMOUs, and enforceable manuals"],
+["15","What was M-02016?","A 31-day grievance time-limit moratorium, July 25 to Aug. 24, 2026 (expired)"],
+["41","Ordinary vacancy posting deadline?","Generally 14 calendar days, unless a longer period is negotiated locally"],
+["41","What is a duty assignment?","Duties, responsibilities, and a regularly scheduled workday and hours, not just a route"],
+["41","Name the five sections of Article 41.","Posting, Seniority, Miscellaneous, Driveout agreements, National Joint City Delivery Committee"],
+["41","Memory aid for Article 41?","POST, BID, RANK, PROTECT, PROVE"],
+["41","Hold-down: career or CCA preference first?","Eligible career employees’ seniority preference, then eligible CCAs’ relative standing"],
+["41","Does an opt guarantee 8 hours a day or 40 a week?","No. It gives the vacant assignment’s scheduled days and hours"],
+["41","Route adjustments take effect within how many days of the count?","52 calendar days, unless the district manager approves an exception"],
+["41","Appeal time for a 41.3.D exception?","Generally within 14 days of written notice"],
+["41","Which subsection covers time to learn a new route?","41.3.F"],
+["41","Which subsection covers disposition of a 3996?","41.3.G"],
+["41","Who decides whether 41.3.O applies locally?","The branch, by electing to include it in the LMOU"],
+["3","What is the key limiting phrase in Article 3?","“Subject to the provisions of this Agreement”"],
+["3","What three things make an Article 3.F emergency?","Unforeseen, requires immediate action, not expected to recur"],
+["3","Is regular understaffing an emergency?","Not automatically. Recurring conditions generally don’t qualify"],
+["3","Does Article 3 apply to CCAs?","Yes"],
+["3","Discipline authority in 3.B is subject to which Articles?","15 and 16"],
+["3","What does 3.D cover?","Methods, means, and personnel"],
+["5","What is the key phrase in Article 5?","“Will not”: a mandatory prohibition on certain unilateral actions"],
+["5","Name the seven past-practice factors.","Clarity, consistency, longevity, repetition, acceptability, circumstances, mutuality"],
+["5","Can a new supervisor alone end a binding practice?","No"],
+["5","What must precede a unilateral change to a silent-contract practice?","Appropriate notice and good-faith impact bargaining"],
+["5","What does C-06858 say?","Article 5 brings USPS legal obligations into the grievance-arbitration system"],
+["7","CCA basic district limit?","15% of career city carriers; the extra 8,000 CCAs carry a separate 8% limit"],
+["7","Length of a CCA appointment?","360 calendar days, then a five-day break"],
+["7","The 7.3.C conversion test?","Eight within ten hours, same five days, same assignment, six continuous months"],
+["7","Maximum full-time ratio in 7.3.A?","1.18 full-time regulars per full-time route"],
+["7","The 88% rule applies to?","Letter carrier craft in installations with 200 or more workyears"],
+["7","7.2.B versus 7.2.C?","B: insufficient work in your own assignment. C: exceptional workload imbalance between groups"],
+["30","How many subjects are listed in 30(B)?","22"],
+["30","What does 30(D) say?","Alleged LMOU violations are subject to the grievance-arbitration procedure"],
+["30","Who bears the burden under 30(F)?","USPS must show continuing the existing LMOU provision would be an unreasonable burden"],
+["30","Does a new National Agreement cancel existing LMOUs?","Not automatically. Existing compatible LMOUs generally continue"],
+["30","Which 30(B) subject covers ODL by section or tour?","Subject 14"],
+["30","Does Article 30 generally apply to CCAs?","No, except specified CCA annual leave provisions"],
+["34","What is Article 34 actually about?","Work and/or time standards, not general work rules"],
+["34","Three qualities of standards under 34.B?","Fair, reasonable, and equitable"],
+["34","Notice before a test of national standards (34.C)?","At least 15 days"],
+["34","Notice before live implementation in test cities (34.D)?","At least 30 days, then a meeting within 10 days"],
+["34","Union study under 34.I?","Notify within 10 days, finish within 150 days, with an initial 90-day postponement"],
+["34","What does M-00304 say?","No set walking pace and no street walking standard"],
+["34","What does M-01769 say?","Projection tools can’t be the sole determinant of workload or sole basis for corrective action"]];
+const Q=[
+["8","How many hours may a covered non-ODL full-time carrier generally be required to work on an RSD?",["8","9","10","12"],2,"General 8.5.F limit is 10, subject to exceptions."],
+["8","Rate for hours beyond 12 in a day or 60 in a week?",["1½×","2×","2½× base rate","Straight time"],2,"8.4.G sets 2½× the base straight-time rate."],
+["8","Does the December exclusion eliminate the 8.4.G 2½× rate?",["Yes","No","Only for PTFs","Only on NSDs"],1,"8.4.G remains applicable in December."],
+["8","Equitable overtime distribution means:",["Identical hours for all","Strict seniority","Fair distribution under contract rules","Supervisor preference"],2,"Equitable is not equal or seniority-based."],
+["8","Management gives a bypass remedy argument: “no money, we made it up later.” What do you analyze?",["Nothing","Whether opportunities were made up in the quarter, availability, willfulness, and the JCAM remedy standard","Only the carrier’s seniority","Only the supervisor’s intent"],1,"Violation and remedy are separate analyses."],
+["16","Which is NOT a just cause question?",["Was there a rule?","Was the investigation fair?","Did the supervisor like the employee?","Was the penalty appropriate?"],2,"The six: rule, reasonableness, consistency, investigation, penalty, timing."],
+["16","Suspensions of 14 days or less are served:",["Off duty without pay","On duty with no loss of pay","Only after arbitration","By removal from schedule"],1,"Article 16.4."],
+["16","General advance notice for removal under 16.5?",["3 days","7 days","14 days","30 days"],3,"Generally 30 days. Do not wait to investigate."],
+["16","A “discussion” is placed in the disciplinary file and used as prior discipline. Best response?",["Accept it","Investigate whether it was improperly treated as discipline","Ignore it","Resign"],1,"16.2 discussions are non-disciplinary."],
+["17","Who may weigh in on stewards’ selection?",["Management","The Union alone","The grievant","Step B team"],1,"17.2: sole and exclusive function of the Union."],
+["17","Steward needs time for a grievance. The request:",["Needs no permission","Goes to the immediate supervisor and cannot be unreasonably denied","Goes only to the Branch President","Is always granted"],1,"17.3. Document the request and response."],
+["17","Who invokes Weingarten rights?",["The steward","The supervisor","The employee","The Postmaster"],2,"The employee invokes the right."],
+["17","Does a Labor-Management Committee meeting suspend grievance deadlines?",["Yes","No","Only for discipline","Only at Step B"],1,"It does not."],
+["19","Article 19 covers provisions that:",["Appear in any publication","Directly relate to wages, hours, or working conditions","Are only in the M-41","Management selects"],1,"And are consistent with the Agreement."],
+["19","Management says the manual is “just a handbook.” Best response?",["Every sentence applies","Article 19 makes qualifying provisions enforceable; establish coverage and applicability","No evidence is needed","Drop it"],1,"Prove coverage and applicability."],
+["19","A proposed national change should be handled through:",["A local grievance only","The Article 19 national process and its deadlines","Waiting a year","Ignoring it"],1,"Do not confuse it with an Article 15 grievance."],
+["31","Management ignores your information request and the deadline is in two days. You should:",["Wait","Follow up in writing and file within the Article 15 deadline","Assume you won","Withdraw"],1,"A request does not toll the deadline."],
+["31","The strongest information request:",["“Give me everything”","Identifies the issue, dates, specific records, and relevance","A verbal request","All records ever created"],1,"Purpose, relevance, specificity, timing."],
+["31","Management gives only a summary spreadsheet. Best next step?",["Accept it","Identify what is missing and follow up in writing","Destroy the request","File nothing"],1,"Request the underlying records and preserve the record."],
+["31","An Article 31 violation versus an underlying violation:",["No difference","31 concerns information access; the underlying one is the original issue","31 applies only to discipline","Denial proves the underlying violation"],1,"Keep them separate."],
+["15","Informal Step A must generally be discussed within:",["7 days","14 calendar days of knowing or reasonably should have known","30 days","21 days"],1,"The period starts the day after."],
+["15","Formal A appeal is generally due:",["7 calendar days after the Informal A discussion","14 days after Informal A","30 days","Whenever ready"],0,"On PS Form 8190."],
+["15","Which is NOT a Step B outcome?",["Resolve","Impasse","Remand","Dismiss without review"],3,"The outcomes are resolve, impasse, remand, hold."],
+["15","A grievance looks late but management never objected in writing. You should:",["Assume it is dead","Check the 15.3.B waiver language and the record","Withdraw it","Ignore deadlines"],1,"Management can waive its timeliness objection."],
+["15","Who appeals an impasse to arbitration?",["The grievant","The NBA or designee","The supervisor","The steward alone"],1,"Within 14 calendar days of receipt."],
+["15","A weak remedy is:",["“Management should follow the contract.”","Make-whole pay with a calculation method","Corrected records with proof of compliance","Cease-and-desist"],0,"Remedies should be specific and verifiable."],
+["41","A vacant assignment not being reverted must generally be posted within:",["7 days","14 calendar days","30 days","90 days"],1,"Unless a longer period is negotiated locally."],
+["41","For a hold-down, who has preference first?",["Any CCA","Eligible career employees by seniority","Management’s choice","The newest carrier"],1,"Then eligible CCAs by relative standing."],
+["41","Does an opt automatically guarantee a PTF or CCA 8 hours daily?",["Yes","No, it gives the assignment’s scheduled days and hours","Only on Mondays","Only in December"],1,"Check schedule and exceptions."],
+["41","Route adjustments generally take effect within what period after the count?",["14 days","30 days","52 calendar days","90 days"],2,"Unless the district manager approves an exception."],
+["41","A carrier says “I’m senior, so the route is mine.” First step?",["File immediately","Identify the exact right: assignment type, eligibility, and seniority category","Demand money","Drop it"],1,"It may be a preference or eligibility case."],
+["41","Which subsection gives a carrier reasonable time to learn a new route?",["41.3.A","41.3.F","41.3.H","41.5"],1,"41.3.F."],
+["3","Management says Article 3 lets it discipline anyone. Best response?",["Agree","Article 3.B authority is subject to Articles 15 and 16, so test just cause","Ignore it","Resign"],1,"A management right isn’t proof it was properly exercised."],
+["3","Which is NOT part of the 3.F emergency definition?",["Unforeseen","Immediate action","Expected to recur regularly","Not expected to recur"],2,"A recurring problem is not a 3.F emergency."],
+["3","Management says an emergency every Friday because of short staffing. The key issue is:",["Nothing","It recurs, so it likely fails the 3.F definition","Fridays are exempt","CCAs are excluded"],1,"Check each element of 3.F."],
+["5","Which phrase makes Article 5 mandatory?",["May consider","Should try","Will not","Can discuss"],2,"“The Employer will not take any actions…”"],
+["5","Does a new supervisor alone justify ending a binding past practice?",["Yes","No","After 30 days","Only for CCAs"],1,"The JCAM says it doesn’t."],
+["5","Which is NOT a past-practice factor?",["Clarity","Longevity","Acceptability","The supervisor’s preference"],3,"The seven factors are clarity, consistency, longevity, repetition, acceptability, circumstances, mutuality."],
+["5","What is required before unilaterally ending a silent-contract practice?",["Nothing","Notice and good-faith impact bargaining","A carrier vote","A verbal announcement"],1,"See the JCAM discussion of changing practices."],
+["7","7.3.C conversion test requires:",["40 hours any days","Eight within ten, same five days, same assignment, six continuous months","Three months","Any assignment"],1,"Forty hours alone isn’t enough."],
+["7","The basic CCA staffing limit is calculated at what level?",["Route","Workroom floor","District","Carrier"],2,"Building headcounts aren’t proof."],
+["7","Maximum full-time regular ratio under 7.3.A?",["1.05","1.10","1.18","1.25"],2,"1.18 per full-time route."],
+["7","7.2.B is triggered by:",["A holiday","Insufficient work in the employee’s own assignment","A complaint","A vacant route"],1,"Same wage level and qualified."],
+["30","How many subjects are listed in Article 30(B)?",["10","15","22","30"],2,"22 subjects."],
+["30","Which section makes LMOU violations grievable?",["30(A)","30(B)","30(D)","30(F)"],2,"Article 30(D)."],
+["30","Under 30(F), who must show an unreasonable burden?",["The Union","The grievant","USPS","The arbitrator"],2,"When USPS seeks to change a presently effective LMOU provision."],
+["30","What happens to compatible LMOUs when a new National Agreement takes effect?",["They expire","They generally continue","Management may cancel","They become optional"],1,"Article 30(A)."],
+["34","Article 34 is primarily about:",["Discipline","Work and/or time standards","Annual leave","Representation"],1,"Not a general work-rules article."],
+["34","Notice required before a test of new national standards?",["5 days","10 days","15 days","30 days"],2,"34.C."],
+["34","Notice required before live implementation in test cities?",["5 days","15 days","20 days","30 days"],3,"34.D."],
+["34","A computer projection alone can be:",["The sole basis for discipline","Not the sole determinant of workload or sole basis for corrective action","Always a standard","Binding on carriers"],1,"M-01769 and M-39 Section 242.332."],
+["34","Union study length limit under 34.I?",["90 days","120 days","150 days","180 days"],2,"With an initial 90-day postponement."]];
+const $=s=>document.querySelector(s);
+let S={tab:"learn",art:"8",fc:0,flip:false,fcSet:"all",known:{},qi:0,qa:[],score:0,done:false};
+try{S.known=JSON.parse(localStorage.getItem("nalcKnown")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("nalcKnown",JSON.stringify(S.known))}catch(e){}}
+const TABS=[["learn","Learn"],["cards","Flashcards"],["quiz","Quiz"],["case","Case builder"],["src","Sources"]];
+function nav(){$("#nav").innerHTML=TABS.map(([k,l])=>`<button class="${S.tab==k?"on":""}" onclick="S.tab='${k}';render()">${l}</button>`).join("")}
+function esc(x){return String(x).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+function learn(){const a=ARTS[S.art];
+return `<div class="art">${Object.keys(ARTS).map(k=>`<button class="btn ${S.art==k?"fill":""}" onclick="S.art='${k}';render()">Art. ${k}</button>`).join("")}</div>
+<h2 style="font-family:Georgia,serif;margin:8px 0">Article ${S.art}: ${a.t}</h2>`+
+a.pts.map(p=>`<div class="card"><h3>${p[0]}</h3>${esc(p[1])}</div>`).join("")+
+`<div class="note">Training aid only. Verify exact language in the National Agreement, the December 2025 JCAM, and the MRS. The 2023–2026 Agreement expired May 22, 2026 and remains in force until a new agreement takes effect, so check current memoranda.</div>`}
+function deck(){return FC.map((c,i)=>({c,i})).filter(o=>S.fcSet=="all"||o.c[0]==S.fcSet||(S.fcSet=="miss"&&S.known[o.i]===false))}
+function cards(){const d=deck();const k=Object.values(S.known).filter(v=>v).length;
+const sel=`<select onchange="S.fcSet=this.value;S.fc=0;S.flip=false;render()"><option value="all">All articles</option>${["3","5","7","8","15","16","17","19","30","31","34","41"].map(a=>`<option value="${a}" ${S.fcSet==a?"selected":""}>Article ${a}</option>`).join("")}<option value="miss" ${S.fcSet=="miss"?"selected":""}>Cards I missed</option></select>`;
+if(!d.length)return sel+`<div class="card">No cards here yet. Mark some cards with × to review them.</div>`;
+if(S.fc>=d.length)S.fc=0;const o=d[S.fc];
+return sel+`<p class="sub">Card ${S.fc+1} of ${d.length} · Article ${o.c[0]} · ${k} of ${FC.length} known</p><div class="bar"><i style="width:${k/FC.length*100}%"></i></div>
+<div class="card fc ${S.flip?"back":""}" tabindex="0" onclick="S.flip=!S.flip;render()">${esc(S.flip?o.c[2]:o.c[1])}</div>
+<div class="row"><button class="btn" onclick="mark(${o.i},false)">× Missed</button><button class="btn fill" onclick="mark(${o.i},true)">✓ Know it</button><button class="btn" onclick="S.fc=(S.fc+1)%${d.length};S.flip=false;render()">Skip</button></div>`}
+function mark(i,v){S.known[i]=v;save();S.fc++;S.flip=false;render()}
+function startQ(){S.qa=[...Q].sort(()=>Math.random()-.5);S.qi=0;S.score=0;S.done=false;S.pick=null;render()}
+function quiz(){if(!S.qa.length)return `<div class="card"><h3>${Q.length}-question advocate quiz</h3>Questions from all twelve articles, shuffled. The suggested passing mark is 80%.</div><button class="btn fill" onclick="startQ()">Start quiz</button>`;
+if(S.done){const p=Math.round(S.score/Q.length*100);return `<div class="card"><h3>Score: ${S.score} of ${Q.length} (${p}%)</h3>${p>=90?"Advocate level. Keep practicing on real case files.":p>=80?"Passing. Review the questions you missed.":"Below 80%. Re-study the Learn tab and retry."}</div><button class="btn fill" onclick="startQ()">Retake</button>`}
+const q=S.qa[S.qi];
+return `<p class="sub">Question ${S.qi+1} of ${Q.length} · Article ${q[0]}</p><div class="bar"><i style="width:${S.qi/Q.length*100}%"></i></div><div class="card"><h3>${esc(q[1])}</h3>${q[2].map((o,i)=>`<button class="opt ${S.pick==null?"":i==q[3]?"ok":i==S.pick?"no":""}" ${S.pick!=null?"disabled":""} onclick="pickA(${i})">${esc(o)}</button>`).join("")}${S.pick!=null?`<div class="expl">${esc(q[4])}</div>`:""}</div>${S.pick!=null?`<button class="btn fill" onclick="nextQ()">${S.qi+1==Q.length?"See score":"Next"}</button>`:""}`}
+function pickA(i){S.pick=i;if(i==S.qa[S.qi][3])S.score++;render()}
+function nextQ(){S.pick=null;if(S.qi+1>=Q.length)S.done=true;else S.qi++;render()}
+const CF=[["gn","Grievance number"],["dt","Date(s) of violation"],["st","Grievant status and overtime list (if relevant)"],["ru","Contract rule (article, subsection, JCAM page)"],["fa","Facts: what happened, who, when, where"],["ev","Evidence (schedule, TACS, postings, requests, statements)"],["mg","Management’s explanation"],["gp","Missing evidence or gaps"],["hm","Harm: lost hours, pay, or rights"],["rm","Remedy: cease-and-desist, correct records, make-whole, other"]];
+let C={};try{C=JSON.parse(localStorage.getItem("nalcCase")||"{}")}catch(e){}
+function setC(k,v){C[k]=v;try{localStorage.setItem("nalcCase",JSON.stringify(C))}catch(e){}}
+function caseB(){return `<div class="card"><h3>Step B case builder</h3>Fill in what you know, then copy a five-part summary: rule, facts, proof, defense, remedy. Notes stay on this device.</div>`+
+CF.map(([k,l])=>`<label for="c_${k}">${l}</label><textarea id="c_${k}" oninput="setC('${k}',this.value)">${esc(C[k]||"")}</textarea>`).join("")+
+`<div class="row"><button class="btn fill" onclick="out()">Build summary</button><button class="btn" onclick="C={};try{localStorage.removeItem('nalcCase')}catch(e){};render()">Clear</button></div><label for="o">Summary</label><textarea id="o" style="min-height:220px" readonly></textarea><div class="row"><button class="btn" onclick="cp()">Copy</button></div>
+<div class="note">Reminder: protect your Article 15 deadline first. An information request does not stop the clock.</div>`}
+function out(){const g=k=>(C[k]||"(add details)").trim();
+$("#o").value=`STEP B CASE SUMMARY${C.gn?" — "+C.gn:""}\n\nISSUE DATE(S): ${g("dt")}\nSTATUS/LIST: ${g("st")}\n\n1. RULE\n${g("ru")}\n\n2. FACTS\n${g("fa")}\n\n3. PROOF\n${g("ev")}\n\n4. MANAGEMENT’S DEFENSE\n${g("mg")}\nGaps to close: ${g("gp")}\n\n5. HARM AND REMEDY\nHarm: ${g("hm")}\nThe Union requests: ${g("rm")}`}
+function cp(){const o=$("#o");o.select();try{navigator.clipboard.writeText(o.value)}catch(e){document.execCommand&&document.execCommand("copy")}}
+function src(){return `<div class="card"><h3>Where to verify</h3><ul><li>2023–2026 National Agreement</li><li>December 2025 JCAM (jointly agreed interpretation)</li><li>Materials Reference System (MRS) for settlements, M-documents, and awards</li><li>M-02011 (Article 8 Q&A) and M-02009 (implementation MOU)</li><li>Your Local Memorandum of Understanding (Article 30)</li></ul>Find these through NALC’s contract administration resources.</div>
+<div class="card"><h3>Advocate checklist</h3><ul><li>Protect the Article 15 deadline</li><li>Identify the exact subsection and read the JCAM commentary</li><li>Confirm employee status and list</li><li>Gather schedules, TACS, postings, and statements</li><li>Anticipate management’s defense</li><li>Analyze violation and remedy separately</li><li>Make the remedy specific and enforceable</li></ul></div>
+<div class="note">This is a study aid, not legal advice or official NALC material. Always rely on the controlling contract text and current national updates.</div>`}
+function render(){nav();$("#app").innerHTML={learn,cards,quiz,case:caseB,src}[S.tab]();}
+render();
+</script></body></html>.html
+
+
